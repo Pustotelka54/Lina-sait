@@ -1,0 +1,230 @@
+{% extends 'catalog/base.html' %}
+{% block content %}
+
+<style>
+    .delivery-card, .payment-card {
+        display: block;
+        padding: 1rem;
+        border: 2px solid #EBE5DE;
+        border-radius: 16px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        background: #FFFFFF;
+    }
+
+    .delivery-option input:checked + .delivery-card,
+    .payment-option input:checked + .payment-card {
+        border-color: #8B7355;
+        background-color: #FDFBF7;
+        box-shadow: 0 4px 12px rgba(139, 115, 85, 0.1);
+    }
+
+    .delivery-card:hover, .payment-card:hover {
+        border-color: #C4B5A0;
+        transform: translateY(-2px);
+    }
+
+    .payment-card {
+        text-align: center;
+    }
+</style>
+
+<script>
+    // Показать/скрыть поле адреса при выборе доставки
+    const deliveryOptions = document.querySelectorAll('input[name="delivery_method"]');
+    const addressBlock = document.getElementById('address-block');
+    const deliveryCostSpan = document.getElementById('delivery-cost');
+    const finalTotalSpan = document.getElementById('final-total');
+    const totalAmount = {{ total|floatformat:2 }};
+
+    function updateDeliveryCost() {
+        const selectedDelivery = document.querySelector('input[name="delivery_method"]:checked').value;
+        const deliveryCost = selectedDelivery === 'courier' ? 300 : 0;
+        deliveryCostSpan.textContent = deliveryCost + ' ₽';
+        const finalTotal = totalAmount + deliveryCost;
+        finalTotalSpan.textContent = finalTotal.toFixed(2) + ' ₽';
+
+        if (selectedDelivery === 'courier') {
+            addressBlock.style.display = 'block';
+        } else {
+            addressBlock.style.display = 'none';
+        }
+    }
+
+    deliveryOptions.forEach(option => {
+        option.addEventListener('change', updateDeliveryCost);
+    });
+
+    updateDeliveryCost();
+</script>
+
+<section class="order-section py-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm" style="border-radius: 24px;">
+                    <div class="card-header bg-transparent border-0 pt-4 pb-0">
+                        <h1 class="h3 mb-0" style="color: #2C2C2C;">Оформление заказа</h1>
+                        <p class="text-muted mt-2 small">Заполните форму, и мы свяжемся с вами для подтверждения</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <form method="post" id="orderForm">
+                            {% csrf_token %}
+                            <div class="mb-4">
+                                <h5 class="mb-3" style="color: #2C2C2C;">Контактные данные</h5>
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label for="full_name" class="form-label fw-medium">ФИО *</label>
+                                        <input type="text" class="form-control" id="full_name" name="full_name" required
+                                               style="border-radius: 12px; border-color: #E8E2D9; padding: 12px 16px;">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="phone" class="form-label fw-medium">Телефон *</label>
+                                        <input type="tel" class="form-control" id="phone" name="phone"
+                                               placeholder="+7 (___) ___-__-__" required
+                                               style="border-radius: 12px; border-color: #E8E2D9; padding: 12px 16px;">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="email" class="form-label fw-medium">Email(Эл.почта)</label>
+                                        <input type="email" class="form-control" id="email" name="email"
+                                               placeholder="ваша эл.почта@gmail.com" required
+                                               style="border-radius: 12px; border-color: #E8E2D9; padding: 12px 16px;">
+                                        <small class="text-muted">Для отправки подтверждения</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <h5 class="mb-3" style="color: #2C2C2C;">Способ доставки</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="delivery-option" data-delivery="pickup">
+                                            <input type="radio" name="delivery_method" id="delivery_pickup" value="pickup" checked class="d-none">
+                                            <label for="delivery_pickup" class="delivery-card">
+                                                <div class="d-flex align-items-center gap-3">
+                                                    <i class="fas fa-store fa-2x" style="color: #8B7355;"></i>
+                                                    <div>
+                                                        <strong>Самовывоз</strong>
+                                                        <p class="small text-muted mb-0">г. Якутск Улица Дзержинского 26/4, 4 этаж, 404-5 офис</p>
+                                                        <p class="small text-muted mb-0">В будние дни с 11:00 до 19:00</p>
+                                                    </div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="delivery-option" data-delivery="courier">
+                                            <input type="radio" name="delivery_method" id="delivery_courier" value="courier" class="d-none">
+                                            <label for="delivery_courier" class="delivery-card">
+                                                <div class="d-flex align-items-center gap-3">
+                                                    <i class="fas fa-truck fa-2x" style="color: #8B7355;"></i>
+                                                    <div>
+                                                        <strong>Доставка курьером</strong>
+                                                        <p class="small text-muted mb-0">По г. Якутск</p>
+                                                        <p class="small text-muted mb-0">Стоимость: 300 руб.</p>
+                                                    </div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Адрес -->
+                            <div id="address-block" class="mb-4" style="display: none;">
+                                <label for="address" class="form-label fw-medium">Адрес доставки *</label>
+                                <textarea class="form-control" id="address" name="address" rows="2"
+                                          style="border-radius: 12px; border-color: #E8E2D9; padding: 12px 16px;"></textarea>
+                            </div>
+
+                            <!-- Способ оплаты -->
+                            <div class="mb-4">
+                                <h5 class="mb-3" style="color: #2C2C2C;">Способ оплаты</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <div class="payment-option">
+                                            <input type="radio" name="payment_method" id="payment_cash" value="cash" checked class="d-none">
+                                            <label for="payment_cash" class="payment-card">
+                                                <i class="fas fa-money-bill-wave fa-2x mb-2" style="color: #8B7355;"></i>
+                                                <div>
+                                                    <strong>Наличными</strong>
+                                                    <p class="small text-muted mb-0">При получении</p>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="payment-option">
+                                            <input type="radio" name="payment_method" id="payment_card_online" value="card_online" class="d-none">
+                                            <label for="payment_card_online" class="payment-card">
+                                                <i class="fas fa-credit-card fa-2x mb-2" style="color: #8B7355;"></i>
+                                                <div>
+                                                    <strong>Картой онлайн</strong>
+                                                    <p class="small text-muted mb-0">Система быстрых платежей</p>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Комментарий -->
+                            <div class="mb-4">
+                                <label for="comment" class="form-label fw-medium">Комментарий к заказу</label>
+                                <textarea class="form-control" id="comment" name="comment" rows="2"
+                                          style="border-radius: 12px; border-color: #E8E2D9; padding: 12px 16px;"></textarea>
+                            </div>
+
+                            <hr class="my-4" style="border-color: #EBE5DE;">
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <a href="{% url 'cart_detail' %}" class="btn btn-outline-custom px-4">
+                                    Назад в корзину
+                                </a>
+                                <button type="submit" class="btn btn-primary-custom px-5 py-3">
+                                    Подтвердить заказ
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Сводка по заказу -->
+            <div class="col-lg-4 mt-4 mt-lg-0">
+                <div class="card border-0 shadow-sm" style="border-radius: 20px; position: sticky; top: 100px;">
+                    <div class="card-body p-4">
+                        <h5 class="mb-3" style="color: #2C2C2C;">Ваш заказ</h5>
+
+                        {% for item in cart_items %}
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted small">{{ item.yarn.name }} x {{ item.quantity }}</span>
+                                <span>{{ item.subtotal|floatformat:2 }} ₽</span>
+                            </div>
+                        {% endfor %}
+
+                        <hr class="my-3" style="border-color: #EBE5DE;">
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Сумма товаров</span>
+                            <span>{{ total|floatformat:2 }} ₽</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3" id="delivery-cost-line">
+                            <span>Доставка</span>
+                            <span id="delivery-cost">0 ₽</span>
+                        </div>
+
+                        <hr class="my-3" style="border-color: #EBE5DE;">
+
+                        <div class="d-flex justify-content-between mb-0">
+                            <strong style="color: #2C2C2C;">Итого к оплате</strong>
+                            <strong class="fs-5" style="color: #8B7355;" id="final-total">{{ total|floatformat:2 }} ₽</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

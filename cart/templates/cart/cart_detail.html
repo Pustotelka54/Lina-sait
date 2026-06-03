@@ -1,0 +1,194 @@
+{% extends 'catalog/base.html' %}
+
+{% block content %}
+
+<section class="cart-section py-4">
+    <div class="container">
+        <h1 class="mb-4" style="color: #2C2C2C; font-weight: 500;">Корзина</h1>
+
+        {% if cart_items %}
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm" style="border-radius: 20px;">
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table align-middle mb-0">
+                                    <thead style="background-color: #F8F6F2; border-bottom: 1px solid #EBE5DE;">
+                                        <tr>
+                                            <th class="ps-4 py-3">Товар</th>
+                                            <th class="py-3">Цена</th>
+                                            <th class="py-3">Количество</th>
+                                            <th class="py-3">Сумма</th>
+                                            <th class="pe-4 py-3"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for item in cart_items %}
+                                            <tr id="cart-item-{{ item.id }}" class="cart-item" data-yarn-id="{{ item.id }}" data-price="{{ item.yarn.price }}">
+                                                <td class="ps-4">
+                                                    <div class="d-flex align-items-center gap-3">
+                                                        {% if item.yarn.image %}
+                                                            <img src="{{ item.yarn.image.url }}" alt="{{ item.yarn.name }}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 12px;">
+                                                        {% else %}
+                                                            <div style="width: 60px; height: 60px; background-color: #F0EBE4; border-radius: 12px;" class="d-flex align-items-center justify-content-center">
+                                                                <i class="fas fa-ravelry-diamond text-secondary"></i>
+                                                            </div>
+                                                        {% endif %}
+                                                        <div>
+                                                            <h6 class="mb-0">{{ item.yarn.name }}</h6>
+                                                            <small class="text-muted">{{ item.yarn.color }} | {{ item.yarn.get_composition_display }}</small>
+                                                        </div>
+                                                    </div>
+                                                 </td>
+                                                <td class="price-{{ item.id }}">{{ item.yarn.price }} ₽</td>
+                                                <td>
+                                                    <input type="number"
+                                                           value="{{ item.quantity }}"
+                                                           min="1"
+                                                           max="99"
+                                                           class="form-control quantity-input"
+                                                           data-yarn-id="{{ item.id }}"
+                                                           data-url="{% url 'update_cart' item.id %}"
+                                                           style="width: 80px; border-radius: 30px; border-color: #E8E2D9; text-align: center;">
+                                                </td>
+                                                <td class="subtotal-{{ item.id }} fw-semibold" style="color: #8B7355;">{{ item.subtotal|floatformat:2 }} ₽</td>
+                                                <td class="pe-4">
+                                                    <a href="{% url 'remove_from_cart' item.id %}" class="btn btn-sm" style="color: #C4B5A0;" onclick="return confirm('Удалить товар?')">
+                                                        Удалить
+                                                    </a>
+                                                </td>
+                                             </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex gap-3">
+                        <a href="/" class="btn btn-outline-custom">
+                            Продолжить покупки
+                        </a>
+                        <a href="{% url 'clear_cart' %}" class="btn btn-link text-muted" style="text-decoration: none;" onclick="return confirm('Очистить всю корзину?')">
+                            Очистить корзину
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mt-4 mt-lg-0">
+                    <div class="card border-0 shadow-sm" style="border-radius: 20px;">
+                        <div class="card-body p-4">
+                            <h5 class="mb-3" style="color: #2C2C2C;">Итого</h5>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Товары <span id="total-items-count">{{ total_items }}</span> шт.</span>
+                                <span id="cart-total">{{ total|floatformat:2 }} ₽</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-3 pb-3" style="border-bottom: 1px solid #EBE5DE;">
+                                <span class="text-muted">Доставка</span>
+                                <span>Рассчитывается при оформлении</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-4">
+                                <strong style="color: #2C2C2C;">Итого к оплате</strong>
+                                <strong class="fs-5" style="color: #8B7355;" id="cart-total-final">{{ total|floatformat:2 }} ₽</strong>
+                            </div>
+                            <a href="{% url 'order_create' %}" class="btn btn-primary-custom w-100 py-3">
+                                Оформить заказ
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="text-center py-5">
+                <div class="mb-4">
+                    <i class="fas fa-shopping-bag fa-4x" style="color: #D4C9BC;"></i>
+                </div>
+                <h3 style="color: #6B5B4E;">Ваша корзина пуста</h3>
+                <p class="text-muted mb-4">Добавьте товары из каталога, чтобы оформить заказ</p>
+                <a href="/" class="btn btn-primary-custom px-5">Перейти в каталог</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<script>
+    // Автоматическое обновление корзины при изменении количества
+    document.querySelectorAll('.quantity-input').forEach(input => {
+        input.addEventListener('change', function() {
+            const yarnId = this.dataset.yarnId;
+            const quantity = this.value;
+            const updateUrl = this.dataset.url;
+
+            // Показываем индикатор загрузки
+            const originalValue = this.value;
+            this.disabled = true;
+            this.style.opacity = '0.5';
+
+            // Отправляем POST запрос
+            fetch(updateUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: `quantity=${quantity}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Обновляем цену товара
+                    const price = parseFloat(document.querySelector(`.price-${yarnId}`).textContent);
+                    const newSubtotal = price * parseInt(quantity);
+                    document.querySelector(`.subtotal-${yarnId}`).textContent = newSubtotal.toFixed(2) + ' ₽';
+
+                    // Обновляем общую сумму корзины
+                    const totalSpan = document.getElementById('cart-total');
+                    const totalFinalSpan = document.getElementById('cart-total-final');
+                    const totalItemsSpan = document.getElementById('total-items-count');
+
+                    if (totalSpan) totalSpan.textContent = data.cart_total + ' ₽';
+                    if (totalFinalSpan) totalFinalSpan.textContent = data.cart_total + ' ₽';
+                    if (totalItemsSpan) totalItemsSpan.textContent = data.total_items;
+
+                    // Обновляем бейдж в шапке
+                    const cartBadge = document.querySelector('.cart-badge');
+                    if (cartBadge && data.total_items > 0) {
+                        cartBadge.textContent = data.total_items;
+                    } else if (cartBadge && data.total_items === 0) {
+                        cartBadge.remove();
+                    }
+                } else {
+                    alert('Ошибка при обновлении');
+                    this.value = originalValue;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Ошибка при обновлении');
+                this.value = originalValue;
+            })
+            .finally(() => {
+                this.disabled = false;
+                this.style.opacity = '1';
+            });
+        });
+    });
+
+    // Функция для получения CSRF токена
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+</script>
+
+{% endblock %}

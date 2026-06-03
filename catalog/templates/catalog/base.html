@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lina - Магазин пряжи</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF7;
+            color: #4A4A4A;
+            line-height: 1.5;
+        }
+
+        .navbar {
+            background-color: #F5F0E8;
+            padding: 1rem 0;
+            border-bottom: 1px solid #E8E0D6;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Poppins', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #7A6348;
+            text-decoration: none;
+        }
+
+        .navbar-brand i {
+            font-size: 1.7rem;
+            color: #A08260;
+        }
+
+        .navbar-brand:hover {
+            color: #8B7355;
+        }
+
+        .nav-icon-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #5C4B3A;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+            padding: 8px 0;
+        }
+
+        .nav-icon-link i {
+            font-size: 1.1rem;
+            color: #8B7355;
+        }
+
+        .nav-icon-link:hover {
+            color: #8B7355;
+        }
+
+        .search-form {
+            display: flex;
+            align-items: center;
+            margin: 0 1rem;
+        }
+
+        .search-input {
+            border: 1px solid #D4C9BC;
+            border-radius: 40px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            background-color: #FFFFFF;
+            padding: 0.6rem 1rem;
+            width: 220px;
+            transition: all 0.2s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #8B7355;
+            background-color: #FFFFFF;
+            box-shadow: none;
+        }
+
+        .search-button {
+            background: none;
+            border: none;
+            margin-left: -2.5rem;
+            cursor: pointer;
+            color: #8B7355;
+        }
+
+        .cart-badge {
+            background-color: #E8DDD0;
+            color: #5A4A3A;
+            border-radius: 20px;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.7rem;
+            margin-left: 0.3rem;
+        }
+
+        .footer {
+            background-color: #EDE5DB;
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid #E0D6CC;
+        }
+
+        .footer h5 {
+            color: #5C4B3A;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #6B5B4E;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: #8B7355;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #D4C9BC;
+            color: #9A8A7A;
+            font-size: 0.75rem;
+        }
+
+        .btn-primary-custom {
+            background-color: #8B7355;
+            border: none;
+            border-radius: 30px;
+            padding: 0.7rem 1.8rem;
+            font-weight: 500;
+            color: white;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: #6B5740;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .btn-outline-custom {
+            background-color: transparent;
+            border: 1px solid #C4B5A0;
+            border-radius: 30px;
+            padding: 0.7rem 1.8rem;
+            color: #5A4A3A;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline-custom:hover {
+            background-color: rgba(139, 115, 85, 0.1);
+            border-color: #8B7355;
+            color: #8B7355;
+        }
+
+        .product-card {
+            border: none;
+            border-radius: 20px;
+            background: #FFFFFF;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+        }
+
+        .product-img {
+            border-radius: 20px 20px 0 0;
+            height: 220px;
+            object-fit: cover;
+            background-color: #F8F6F2;
+        }
+
+        .product-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #2C2C2C;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #8B7355;
+        }
+
+        @media (max-width: 992px) {
+            .navbar .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .search-input {
+                width: 180px;
+            }
+        }
+
+        .categories-section {
+            background-color: #F8F6F2;
+            padding: 4rem 0;
+        }
+
+        .category-card {
+            background: #FFFFFF;
+            border: 1px solid #EBE5DE;
+            border-radius: 20px;
+            padding: 1.5rem 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .category-card:hover {
+            transform: translateY(-6px);
+            border-color: #C4B5A0;
+            box-shadow: 0 12px 24px rgba(139, 115, 85, 0.12);
+            background: #FFFFFF;
+        }
+
+        .category-card:active {
+            transform: translateY(-2px);
+        }
+
+        .category-card h5 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #2C2C2C;
+            transition: color 0.2s ease;
+        }
+
+        .category-card:hover h5 {
+            color: #8B7355;
+        }
+
+        .category-count {
+            font-size: 0.8rem;
+            color: #9A9A9A;
+            transition: color 0.2s ease;
+        }
+
+        .category-card:hover .category-count {
+            color: #8B7355;
+        }
+
+        .category-card.active {
+            background: #8B7355;
+            border-color: #8B7355;
+        }
+
+        .category-card.active h5 {
+            color: #FFFFFF;
+        }
+
+        .category-card.active .category-count {
+            color: #E8DDD0;
+        }
+
+        .category-card.active:hover {
+            background: #7A6348;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .category-card {
+            animation: fadeInUp 0.4s ease forwards;
+            opacity: 0;
+        }
+
+        .category-card:nth-child(1) { animation-delay: 0.05s; }
+        .category-card:nth-child(2) { animation-delay: 0.1s; }
+        .category-card:nth-child(3) { animation-delay: 0.15s; }
+        .category-card:nth-child(4) { animation-delay: 0.2s; }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            font-weight: 500;
+            color: #2C2C2C;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: #8B7355;
+            font-size: 0.9rem;
+        }
+
+        .section-line {
+            width: 50px;
+            height: 2px;
+            background: #D4C9BC;
+            margin: 0.8rem auto 0;
+        }
+
+        .btn-outline-custom {
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 115, 85, 0.2);
+        }
+
+        .btn-outline-custom:active {
+            transform: translateY(0);
+        }
+
+        /* Хиро-блок с фоновым изображением */
+        .hero-section {
+        background-image: url('/media/static/Lina-bg.jpg');
+        background-size: cover;
+        background-position: center 40%;
+        background-repeat: no-repeat;
+        position: relative;
+        border-radius: 0;
+        margin: 0 0 2rem 0;
+        min-height: 550px;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        }
+
+        /* Блюр */
+        .hero-section .blur-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background-image: inherit;
+            background-size: cover;
+            background-position: inherit;
+            background-repeat: no-repeat;
+            filter: blur(2px);
+            transform: scale(1.02);
+        }
+
+        /* Затемнение */
+        .hero-section .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.4) 100%);
+            pointer-events: none;
+        }
+
+        .hero-section .container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: 4rem 2rem;
+        }
+
+        .hero-section h1 {
+            color: white !important;
+            font-size: 3.5rem;
+            font-weight: 600;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+            margin-bottom: 1rem;
+        }
+
+        .hero-section p {
+            color: white !important;
+            font-size: 1.3rem;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+            margin-bottom: 2rem;
+        }
+
+        /* Кнопки в хиро-блоке */
+        .hero-section .btn-primary-custom {
+            background-color: #8B7355;
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .hero-section .btn-primary-custom:hover {
+            background-color: #6B5740;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-section .btn-outline-custom {
+            border: 2px solid white;
+            color: white;
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(4px);
+            padding: 0.9rem 2rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .hero-section .btn-outline-custom:hover {
+            background-color: white;
+            color: #8B7355;
+            border-color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: 400px;
+            }
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            .hero-section p {
+                font-size: 1rem;
+            }
+            .hero-section .btn-primary-custom,
+            .hero-section .btn-outline-custom {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+            function saveScrollPosition() {
+                sessionStorage.setItem('scrollPosition', window.scrollY);
+                sessionStorage.setItem('scrollTarget', window.location.hash || '');
+            }
+
+            const links = document.querySelectorAll('a:not([href^="#"]):not([target="_blank"])');
+            links.forEach(link => {
+                link.addEventListener('click', saveScrollPosition);
+            });
+
+            const forms = document.querySelectorAll('form');
+            forms.forEach(form => {
+                form.addEventListener('submit', saveScrollPosition);
+            });
+
+            window.addEventListener('load', function() {
+                const scrollPosition = sessionStorage.getItem('scrollPosition');
+                const scrollTarget = sessionStorage.getItem('scrollTarget');
+
+                if (scrollTarget && scrollTarget !== '#') {
+                    const target = document.querySelector(scrollTarget);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        sessionStorage.removeItem('scrollTarget');
+                        sessionStorage.removeItem('scrollPosition');
+                        return;
+                    }
+                }
+
+                if (scrollPosition) {
+                    window.scrollTo(0, parseInt(scrollPosition));
+                    sessionStorage.removeItem('scrollPosition');
+                    sessionStorage.removeItem('scrollTarget');
+                } else if (window.location.hash) {
+                    const target = document.querySelector(window.location.hash);
+                    if (target) {
+                        setTimeout(() => {
+                            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }, 100);
+                    }
+                }
+            });
+
+            document.addEventListener('DOMContentLoaded', function() {
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function(e) {
+                        const targetId = this.getAttribute('href');
+                        if (targetId === '#' || targetId === '') return;
+
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            e.preventDefault();
+                            targetElement.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                            history.pushState(null, null, targetId);
+                        }
+                    });
+                });
+            });
+
+            (function() {
+                if (window.location.hash === '#catalog' ||
+                    window.location.search.includes('category=') ||
+                    window.location.search.includes('page=')) {
+                    setTimeout(function() {
+                        const catalogSection = document.querySelector('#catalog');
+                        if (catalogSection) {
+                            const offset = 80;
+                            const elementPosition = catalogSection.getBoundingClientRect().top;
+                            const offsetPosition = elementPosition + window.scrollY - offset;
+
+                            window.scrollTo({
+                                top: offsetPosition,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }, 200);
+                }
+            })();
+    </script>
+</head>
+
+<body>
+<nav class="navbar">
+    <div class="container">
+        <div class="row w-100 align-items-center">
+            <div class="col-auto">
+                <a href="/" class="navbar-brand d-flex align-items-center gap-2">Lina
+                <img src="/media/static/Lina-logo2.png" alt="Logo" height="40"></a>
+            </div>
+            <div class="col">
+                <div class="d-flex justify-content-end align-items-center gap-4">
+                    <!-- Поиск -->
+                    <form class="search-form" method="get" action="/">
+                        <input type="text" name="q" class="search-input" placeholder="Поиск" value="{{ request.GET.q }}">
+                        <button type="submit" class="search-button">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </form>
+
+                    <!-- Главная -->
+                    <a href="/" class="nav-icon-link">
+                        <i class="fas fa-home"></i> Главная
+                    </a>
+
+                    <!-- Корзина -->
+                    <a href="{% url 'cart_detail' %}" class="nav-icon-link">
+                        <i class="fas fa-shopping-bag"></i> Корзина
+                        {% if request.session.cart %}
+                            <span class="cart-badge">{{ request.session.cart|length }}</span>
+                        {% endif %}
+                    </a>
+
+                    <!-- Профиль -->
+                    {% if user.is_authenticated %}
+                        <div class="dropdown">
+                            <a href="#" class="nav-icon-link dropdown-toggle" data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle"></i> {{ user.username }}
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="{% url 'profile' %}">Мой профиль</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form action="{% url 'logout' %}" method="post" style="display: inline;">
+                                        {% csrf_token %}
+                                        <button type="submit" class="dropdown-item" style="background: none; border: none; width: 100%; text-align: left;">Выйти</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="nav-icon-link">
+                            <i class="fas fa-user"></i> Войти
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h5>Lina</h5>
+                <p class="text-muted small">Пряжа для всех видов вязания</p>
+            </div>
+            <div class="col-md-2 mb-4">
+                <h5>Информация</h5>
+                <ul class="footer-links">
+                    <li><a href="#">О магазине</a></li>
+                    <li><a href="#">Доставка</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="col-md-2 mb-4">
+                <h5>Помощь</h5>
+                <ul class="footer-links">
+                    <li><a href="#">Как заказать</a></li>
+                    <li><a href="#">Возврат</a></li>
+                    <li><a href="#">Частые вопросы</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5>Контакты</h5>
+                <ul class="footer-links">
+                    <li><a href="tel:+71234567890">+7 (999) 326-88-14</a></li>
+                    <li><a href="Linayarn64@gmail.com">Linayarn64@gmail.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            Lina 2026
+        </div>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

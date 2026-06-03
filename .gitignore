@@ -1,0 +1,53 @@
+# Виртуальное окружение
+venv/
+.venv/
+env/
+.env/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# База данных
+db.sqlite3
+
+# Миграции (раскомментируй, если не хочешь загружать миграции)
+# */migrations/
+# !*/migrations/__init__.py
+
+# Настройки с секретными ключами
+local_settings.py
+*.local.py
+
+# Логи
+*.log
+
+# Медиа файлы (фото товаров)
+media/
+
+# Статика (собранная)
+staticfiles/
+static/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Файлы окружения
+.env
+.env.local
+
+# PyCharm
+.idea/
+*.iml
+
+# Django
+*.pot
+*.mo

@@ -1,0 +1,42 @@
+{% extends 'catalog/base.html' %}
+{% block content %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card border-0 shadow-sm" style="border-radius: 24px;">
+                <div class="card-body p-4">
+                    <h2 class="text-center mb-4">Регистрация</h2>
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label">Имя пользователя</label>
+                            <input type="text" name="username" class="form-control" required>
+                            <small class="text-muted">Обязательное поле. Только буквы, цифры и @/./+/-/_.</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Пароль</label>
+                            <input type="password" name="password1" class="form-control" required>
+                            <small class="text-muted">Пароль должен содержать не менее 8 символов</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Подтверждение пароля</label>
+                            <input type="password" name="password2" class="form-control" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary-custom w-100">Зарегистрироваться</button>
+                    </form>
+
+                    <p class="text-center mt-3">
+                        Уже есть аккаунт? <a href="{% url 'login' %}" style="color: #8B7355;">Войти</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
